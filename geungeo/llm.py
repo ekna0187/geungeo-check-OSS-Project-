@@ -272,6 +272,18 @@ class LLMChecker:
                     raise LLMError("무료 사용 한도를 넘었어요. 잠시 뒤(또는 내일) 다시 실행하면 이어서 진행돼요. " + detail) from e
                 raise LLMError(f"API 오류 {e.code}: {detail}") from e
 
+    def ask_json(self, system, user, tag="extra"):
+        """판정과 별개인 보조 질문 (예: 원문 연구 단서 추출). 판정 프롬프트·캐시와 섞이지 않게 tag로 구분."""
+        h = hashlib.sha256(f"{tag}|{self.model_name}|{system}|{user}".encode("utf-8")).hexdigest()[:20]
+        path = CACHE_DIR / f"{tag}_{self.backend}_{h}.json"
+        if self.cache and path.exists():
+            return path.read_text(encoding="utf-8")
+        text = self._ask(system, user)
+        if self.cache:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+        return text
+
     def analyze(self, sentences):
         if self.prompt == "v2":
             system, user = build_prompt(sentences, self.rules)
