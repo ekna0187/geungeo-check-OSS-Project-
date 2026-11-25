@@ -1,0 +1,46 @@
+﻿topic,split,rank,date,outlet,title,url,id
+food,dev,1,20261105,서울경제,"“끊어야 하나” 걱정했는데 매운 음식 즐겨 먹는 사람, 심혈관 질환 위험 낮았다 [헬시타임]",https://www.sedaily.com/article/20110623?ref=kpf,food_01
+food,dev,2,20261115,헤럴드경제,"이 음식, 일주일에 2번만 먹어도 “유방암 위험↑” [식탐]",https://biz.heraldcorp.com/article/10936426,food_02
+food,dev,3,20261028,매일신문,포화지방 2배 늘렸더니 심혈관 핵심 위험 단백질 변화 없었다,https://www.imaeil.com/page/view/2026102810184594752,food_03
+food,holdout,4,20261028,매일신문,"지중해 식단 충실히 따른 노인, 심장 치매 막는 미토콘드리아 단백질 혈중 농도 높아",https://www.imaeil.com/page/view/2026102810175490586,food_04
+food,dev,5,20261116,서울신문,저탄고지 식단의 배신 면역세포 바꿔 염증 유발 [달콤한 사이언스],https://www.seoul.co.kr/news/newsView.php?id=20261116500241,food_05
+food,holdout,6,20261105,중앙일보,“전자레인지보다 이 음식 최악” 몸속 플라스틱 60% 줄인 비결,https://www.joongang.co.kr/article/25475997,food_06
+food,spare,7,20261008,세계일보,냉장밥 먹으면 혈당 덜 오른다더니 믿었던 ‘3대 요령’ 따져봤다,https://www.segye.com/newsView/20261008501131,food_07
+food,spare,8,20260914,서울경제,아침마다 먹었는데 “식탁에서 당장 치워라” 노화 앞당기는 주범이라는 ‘이 음식’ [헬시타임],https://www.sedaily.com/article/20090598?ref=kpf,food_08
+food,spare,9,20260927,세계일보,밤새 악몽에 시달렸다면 전날 먹은 음식 살펴보세요,https://www.segye.com/newsView/20260922510084,food_09
+brain,dev,1,20260821,동아일보,"반려견 키우는 노인, 치매 위험 48% 낮았다 이유는 ‘이것’ [노화설계]",https://www.donga.com/news/Health/article/all/20260821/134519263/2,brain_01
+brain,dev,2,20260929,동아일보,불면증 있으면 뇌졸중 위험 26% 높아 치매-우울증과도 연관 [건강팩트체크],https://www.donga.com/news/Health/article/all/20260929/134749989/2,brain_02
+brain,dev,3,20261019,주간한국,"고려대 구로병원 연구진, 뇌 백질에 따른 스크린 사용 억제조절력 관계 분석",https://weekly.hankooki.com/news/articleView.html?idxno=7189507,brain_03
+brain,holdout,4,20260904,아시아투데이,"질병청 ""당뇨 환자, 초미세먼지 노출 시 뇌혈관 손상 뚜렷""",https://www.asiatoday.co.kr/kn/view.php?key=20260904010001806,brain_04
+brain,holdout,5,20260922,세계일보,"알츠하이머병 ‘이상행동’, 뇌에 쌓이는 병리 물질 따라 다른 양상 보여",https://www.segye.com/newsView/20260922506456,brain_05
+brain,dev,6,20260823,서울경제,"반려견과 사는 노인, 치매 위험 48% 낮아진다",https://www.sedaily.com/article/20082104?ref=kpf,brain_06
+brain,spare,7,20260921,서울신문,"치매 치료제 ‘레카네맙’, 한국인에 적용해보니 “이상반응 대부분 경증 관리 가능”",https://www.seoul.co.kr/news/newsView.php?id=20260921500043,brain_07
+brain,spare,8,20260819,세계일보,"“운동도 맥락이 중요” 치매 위험, 여가활동↓ 육체노동↑",https://www.segye.com/newsView/20260819516817,brain_08
+brain,spare,9,20261030,서울경제,“버리지 말걸” 사과 껍질에 이런 성분이? 국내 연구진이 발견한 ‘뇌 건강’ 천연 성분 [헬시타임],https://www.sedaily.com/article/20108392?ref=kpf,brain_09
+gender,dev,1,20261023,파이낸셜뉴스,"헬리코박터 제균, 여성이 불리 높은 항생제 내성과 부작용이 원인 [헬스체크]",https://www.fnnews.com/news/202610230929064231,gender_01
+gender,dev,2,20261025,남도일보,여성 과학기술인 늘어도 공학 민간 부문은 저조,https://www.namdonews.com/news/articleView.html?idxno=927194,gender_02
+gender,holdout,3,20261116,서울경제,서울시 청년 조사했더니 “남자도 밤길 무서워요” 4명 중 1명 귀갓길 불안,https://www.sedaily.com/article/20114420?ref=kpf,gender_03
+gender,holdout,4,20261007,동아일보,"여성, 남성보다 통증 더 많이 겪는다 신체 11곳 모두 [노화설계]",https://www.donga.com/news/Health/article/all/20261007/134799452/2,gender_04
+gender,dev,5,20260908,서울신문,"사춘기, 임신기, 갱년기 여성 뇌 3번 변한다 [사이언스 브런치]",https://www.seoul.co.kr/news/newsView.php?id=20260908500233,gender_05
+gender,dev,6,20261023,이데일리,"여성, 헬리코박터 치료 중 부작용 더 많아 전체 성공률 65.1%",http://www.edaily.co.kr/news/newspath.asp?newsid=02909366645615872,gender_06
+gender,spare,7,20260930,뉴스핌,AI 확산에도 성별 활용 격차 OECD 가입 30년 맞아 성평등 과제 논의,https://www.newspim.com/news/view/20260930000180,gender_07
+gender,spare,8,20261030,매일신문,"악어 성별, 단 1도 차이로 갈린다 기후변화에 개체군 위기",https://www.imaeil.com/page/view/2026103009081900275,gender_08
+gender,spare,9,20260929,매일경제,"“저 정도면 꽤 잘생겼다 생각해요”...자기 외모 평가, 남자가 훨씬 관대했다",http://www.mk.co.kr/article/12163489,gender_09
+sleep,holdout,1,20261030,뉴스핌,"홍삼 섭취군, 깊은 수면 12.5분 길어 근육량 감소 완화 가능성도",https://www.newspim.com/news/view/20261029001142,sleep_01
+sleep,dev,2,20261001,조선일보,[Dr.이은봉의 의학 연구 다이제스트] 노년의 골절 막는 운동은 ‘빨리 걷기 조깅’,https://www.chosun.com/medical/2026/10/01/SUSAC7K3UZDMDP275KVL5PT7OI/?utm_source=bigkinds&utm_medium=original&utm_campaign=news,sleep_02
+sleep,dev,3,20261019,충청일보,같은 몸짓에도 엇갈린 뇌 반응과 우울 증상의 관계,https://www.ccdailynews.com/news/articleView.html?idxno=2446838,sleep_03
+sleep,dev,4,20261019,세계일보,"수술 전 일주일 7회 이상 운동한 암 환자, 수술 후 섬망 위험 50% 낮아",https://www.segye.com/newsView/20261019516630,sleep_04
+sleep,holdout,5,20260929,동아일보,중년이후는 과수면도 위험 9시간 넘으면 노쇠 앞당겨,https://www.donga.com/news/Health/article/all/20260928/134746031/2,sleep_05
+sleep,dev,6,20261027,매일경제,‘이 생각’ 안하니 불면증 환자 70%가 개선 잠 달아나게 한 뜻밖의 습관,http://www.mk.co.kr/article/12186718,sleep_06
+sleep,spare,7,20261118,전남일보,우울증 치료 새 가능성 찾았다 조선대병원 김성재 교수 수상,https://www.jnilbo.com/news/articleView.html?idxno=90000083872,sleep_07
+sleep,spare,8,20261009,이데일리,"불면증 보다 수면무호흡 있는 교대근무자, 암 발생 가능성 높아",http://www.edaily.co.kr/news/newspath.asp?newsid=02227126645611280,sleep_08
+sleep,spare,9,20261117,중앙일보,난 머리만 대면 잠든다? “치매 부른다” 신경과 의사의 경고,https://www.joongang.co.kr/article/25479297,sleep_09
+animal,dev,1,20260904,한겨레,"지난해엔 근력, 올해는 수명 비만약 ‘항노화 효과’ 잇단 보고 [건강한겨레]",https://www.hani.co.kr/arti/hanihealth/pharm/1276350.html,animal_01
+animal,holdout,2,20261104,한국일보,"셀트리온 비만 신약 후보물질, 동물실험서 기존 약보다 효과 높아",https://www.hankookilbo.com/news/article/A2026102218110004251,animal_02
+animal,dev,3,20261104,쿠키뉴스,"셀트리온, 4중 작용 비만약 비임상 공개 내년 2분기 첫 투약 목표",https://www.kukinews.com/article/view/kuk202611040028,animal_03
+animal,dev,4,20261026,쿠키뉴스,"알테오젠, ADC 피하주사 동물실험 공개 “전신 독성 완화 가능성”",https://www.kukinews.com/article/view/kuk202610260027,animal_04
+animal,holdout,5,20261116,이데일리,"알테오젠 ‘월 1회’ 비만약, 동물실험서 3주 만에 체중 55.3% 감량",http://www.edaily.co.kr/news/newspath.asp?newsid=01886006645646376,animal_05
+animal,dev,6,20261110,아주경제,"hy, 특허 프로바이오틱스 'HY7715' 뇌 노화 관련 연구성과 발표",https://www.ajunews.com/view/20261110112558905,animal_06
+animal,spare,7,20261020,서울경제,"휴온스, 크론병 신약 비임상서 장 섬유화 억제 효과 확인",https://www.sedaily.com/article/20103612?ref=kpf,animal_07
+animal,spare,8,20261116,문화일보,"AI 동물실험 대체 방안 논의 韓, 의약품 규제 ‘룰 메이커’로 우뚝[안전한 食 醫 藥, 국민건강 일군다]",https://www.munhwa.com/article/11631520?ref=kpf,animal_08
+animal,spare,9,20261101,세계일보,암 악액질 완화 항체 개발 생쥐 체중 근력 개선 확인,https://www.segye.com/newsView/20261101509681,animal_09

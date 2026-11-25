@@ -1,0 +1,26 @@
+﻿topic,split,rank,date,outlet,title,url,id
+food,holdout,1,20260918,세계일보,"뜨거운 커피 차 즐겼는데 식도암 위험 3배, 한국 환자 10명 중 9명 [내 몸의 경고등]",https://www.segye.com/newsView/20260918501085,food_t01
+food,holdout,2,20261004,중앙일보,"술 담배 달고 살던 회장, 84세 몸짱 됐다 매일 먹은 ‘이 가루’",https://www.joongang.co.kr/article/25467052,food_t02
+food,spare,3,20260821,매일경제,“야식먹고 늘어지게 늦잠” 행복한 주말 수면 망치는 지름길이라는데,http://www.mk.co.kr/article/12132964,food_t03
+food,spare,4,20260901,매일경제,“밤샘한 다음날 커피 말고 운동?” 20분 움직였더니 기억력 ‘쑥’,http://www.mk.co.kr/article/12141026,food_t04
+food,spare,5,20261018,서울경제,오늘도 먹었는데 어쩌나 “저녁 식사 후 ‘이것’ 절대 먹지 마세요” 왜? [헬시타임],https://www.sedaily.com/article/20102992?ref=kpf,food_t05
+brain,holdout,1,20260928,매일경제,“부모님 추석때 관절 영양제 사드렸는데요” 치매 시한폭탄 된다고?,http://www.mk.co.kr/article/12162465,brain_t01
+brain,holdout,2,20261021,서울경제,"“싸고 맛있어” 과자 라면 즐겨 먹던 4060, 혈관성 뇌 손상 위험↑ [헬시타임]",https://www.sedaily.com/article/20104089?ref=kpf,brain_t02
+brain,spare,3,20261020,전자신문,“어린이는 콜라 일주일에 두 캔도 위험” 카페인이 뇌 구조 바꾼다,http://www.etnews.com/20261020000334,brain_t03
+brain,spare,4,20261114,세계일보,근육량 적은 고령층 일수록 알츠하이머 위험 높아진다,https://www.segye.com/newsView/20261114505405,brain_t04
+brain,spare,5,20260915,이투데이,"서울성모병원 연구진, 알츠하이머 치료 반응 예측 단서 찾아",https://www.etoday.co.kr/news/view/2625585,brain_t05
+gender,holdout,1,20261110,전자신문,"탈북 남성 사망위험, 한국인보다 68% 높다",http://www.etnews.com/20261110000428,gender_t01
+gender,holdout,2,20261024,매일경제,“내가 예쁜 건 어떻게 알아서” 길 가던 남자가 슬쩍 쳐다 보면 호감? 실험 결과는,http://www.mk.co.kr/article/12184794,gender_t02
+gender,spare,3,20260903,서울신문,"“매력적인 여성, 출산도 빠르다” 외모 점수 높은 남성은? [라이프+]",http://nownews.seoul.co.kr/news/newsView.php?id=20260903601001,gender_t03
+gender,spare,4,20260926,세계일보,"[단독] ‘여성폭력’ 조사에 ‘남성’ 넣는다 정부, ‘성별 기반 폭력’ 조사로 통합",https://www.segye.com/newsView/20260922510920,gender_t04
+gender,spare,5,20261028,아시아경제,"""여성 훑는 음흉한 시선에 전기 한 방?"" 英 연구진의 기발한 실험",https://view.asiae.co.kr/article/2026102811150303891,gender_t05
+sleep,holdout,1,20260925,서울경제,“13kg 쑥 빠졌다” 헬스장 대신 ‘이 운동’ 했을 뿐인데 사망률도 16%나 낮아졌다 [헬시타임],https://www.sedaily.com/article/20094967?ref=kpf,sleep_t01
+sleep,holdout,2,20261004,서울신문,꿀잠 자고 싶다면 ‘마지막 커피’ 잠들기 딱 ○시간 전까지만 드세요,https://www.seoul.co.kr/news/newsView.php?id=20261004500078,sleep_t02
+sleep,spare,3,20261011,한겨레,소득 들쭉날쭉할수록 우울증 환자 ‘사망 위험’ 18% 높다,https://www.hani.co.kr/arti/society/health/1281779.html,sleep_t03
+sleep,spare,4,20261104,한국경제,"심혈관질환 두렵다면 ""수면 시간보다 취침 기상 시각 지켜라""",https://www.hankyung.com/article/2026110463067,sleep_t04
+sleep,spare,5,20260913,이데일리,"[전립선 방광살리기] 과민성방광 환자들, 우울증 빈도 3배 높은 이유는?",http://www.edaily.co.kr/news/newspath.asp?newsid=01082406645579792,sleep_t05
+animal,holdout,1,20260904,동아일보,"위고비 맞은 생쥐, 92일 더 살았다",https://www.donga.com/news/It/article/all/20260904/134602284/2,animal_t01
+animal,holdout,2,20261029,조선일보,백혈병 생쥐 수명 늘리고 폐암 췌장암 성장 억제 새 항암물질 개발,https://www.chosun.com/economy/science/2026/10/29/XR4RY5VLVREUNO7Z7SE22DIQOM/?utm_source=bigkinds&utm_medium=original&utm_campaign=news,animal_t02
+animal,spare,3,20261103,동아일보,"뱃살속 내장지방, 왜 당뇨병 위험 높일까 대사질환 악화 ‘염증 단백질’ 찾았다 [노화설계]",https://www.donga.com/news/Health/article/all/20261103/134955961/2,animal_t03
+animal,spare,4,20261015,조선일보,"노화 늦추는 유전자 찾았다 하버드대, 늙은 세포를 젊게 되돌려",https://www.chosun.com/economy/science/2026/10/15/5BZXYYRERJE5VCA3LW43JVLENE/?utm_source=bigkinds&utm_medium=original&utm_campaign=news,animal_t04
+animal,spare,5,20260903,서울신문,"‘위고비 성분’ 맞은 늙은 생쥐, 92일 더 살았다는데 사람은? [라이프]",https://www.seoul.co.kr/news/newsView.php?id=20260903500298,animal_t05

@@ -1,0 +1,5 @@
+kiwipiepy>=0.18
+trafilatura>=1.12
+streamlit>=1.36
+pyyaml>=6.0
+pytest>=8.0
