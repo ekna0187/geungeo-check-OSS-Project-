@@ -116,3 +116,34 @@ def test_v3_prompt_and_parse(tmp_path, monkeypatch):
 def test_v2_prompt_still_available():
     c = LLMChecker("gemini", call=fake_reply, prompt="v2")
     assert "animal" in c.label_ids and "ci" not in c.check_ids
+
+
+def test_v0_baseline_prompt_has_no_guide(tmp_path, monkeypatch):
+    monkeypatch.setattr(llm_mod, "CACHE_DIR", tmp_path)
+    system, user = llm_mod.build_prompt_v0(SENTS)
+    assert "causal" not in system and "라벨" not in system and "2: 커피가" in user
+    reply = lambda *_: json.dumps({"sentences": [{"no": 2, "reason": "인과 단정"}, {"no": 99}, "x"]})  # noqa: E731
+    c = LLMChecker("gemini", call=reply, prompt="v0")
+    res = c.analyze(SENTS)
+    assert res.labels == {2: {"flag"}} and res.checks == {} and res.reasons[2] == "인과 단정"
+
+
+def test_evaluate_v0_scores_sentence_level_only(tmp_path, monkeypatch):
+    import evaluate
+    monkeypatch.setattr(llm_mod, "CACHE_DIR", tmp_path)
+    reply = lambda *_: json.dumps({"sentences": [{"no": 2, "reason": "r"}, {"no": 3, "reason": "r"}]})  # noqa: E731
+    rows = [{"article": "a1", "no": str(i), "sentence": s, "gold": set()} for i, s in enumerate(SENTS, 1)]
+    rows[1]["gold"] = {"causal"}
+    checks = evaluate.predict_llm(rows, LLMChecker("gemini", call=reply, prompt="v0"))
+    res = evaluate.eval_sentences(rows, ["causal"])
+    assert res["(문장 표시 여부)"]["TP"] == 1 and res["(문장 표시 여부)"]["FP"] == 1
+    assert checks["a1"] == {}
+
+
+def test_v0_cache_separate_from_v3(tmp_path, monkeypatch):
+    monkeypatch.setattr(llm_mod, "CACHE_DIR", tmp_path)
+    a = LLMChecker("gemini", call=fake_reply, prompt="v0")
+    b = LLMChecker("gemini", call=fake_reply, prompt="v3")
+    s0, u0 = llm_mod.build_prompt_v0(SENTS)
+    s3, u3 = llm_mod.build_prompt_v3(SENTS)
+    assert a._cache_path(s0, u0) != b._cache_path(s3, u3)

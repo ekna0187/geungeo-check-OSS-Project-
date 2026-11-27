@@ -15,6 +15,7 @@
 
     # 예전(옛 라벨 체계) 프롬프트로 비교
     python eval/evaluate.py eval/labels_A --llm gemini --prompt v2
+    python eval/evaluate.py eval/labels_A --llm gemini --prompt v0   # 기준 없이 "그냥 묻기" (문장 표시 여부만 채점)
 
 채점은 라벨 체계 v3(geungeo/labels.py)로 한다. 옛 라벨(animal, overgeneral, justso)이 적힌 정답이나
 옛 방식의 예측은 자동으로 새 라벨로 바꿔 읽는다 (animal→scope, overgeneral→scope, justso→naturalistic).
@@ -141,7 +142,7 @@ def predict_llm(rows, llm):
         print(f"  [{i}/{len(by_article)}] {aid} 요청 중...", flush=True)
         res = llm.analyze([r["sentence"] for r in sents])
         for no, labels in res.labels.items():
-            sents[no - 1]["pred"] |= L.normalize(labels)
+            sents[no - 1]["pred"] |= labels if llm.prompt == "v0" else L.normalize(labels)
             sents[no - 1]["reason"] = res.reasons.get(no, "")
         checks[aid] = res.checks
         print(f"           → {'캐시에서 불러옴' if res.cached else '완료'} (표시 {len(res.labels)}문장)", flush=True)
@@ -203,7 +204,8 @@ def main():
     ap.add_argument("--nli", action="store_true", help="NLI 실험 기능도 평가")
     ap.add_argument("--llm", choices=["gemini", "ollama"], help="규칙 대신 LLM 판정을 평가")
     ap.add_argument("--llm-model", help="LLM 모델 이름 (기본: gemini-4-hydrogen / qwen2.5:7b)")
-    ap.add_argument("--prompt", choices=["v2", "v3"], default="v3", help="LLM 프롬프트 버전 (기본 v3)")
+    ap.add_argument("--prompt", choices=["v0", "v2", "v3"], default="v3",
+                    help="LLM 프롬프트 버전 (기본 v3 · v2 옛 체계 · v0 기준 없이 그냥 묻기)")
     args = ap.parse_args()
 
     rules = load_rules()
@@ -231,11 +233,14 @@ def main():
             nli = NLIChecker()
         predict(rows, rules, nli)
 
+    v0 = bool(args.llm) and args.prompt == "v0"
     for r in rows:
-        r["pred"] = L.normalize(r["pred"])   # 옛 방식 예측도 새 체계로
+        r["pred"] = r["pred"] if v0 else L.normalize(r["pred"])   # 옛 방식 예측도 새 체계로
     pattern_ids = list(L.LABELS)
     # 방식마다 원래 예측할 수 없는 라벨 (정답에서 빼지 않고, 표에 '지원 안 함'으로 표시)
-    if args.llm:
+    if v0:
+        unsupported = set(L.LABELS)   # 라벨 종류를 묻지 않음 → 문장 표시 여부만 의미 있음
+    elif args.llm:
         unsupported = {"certainty"} if args.prompt == "v2" else set()
     else:
         unsupported = {"certainty"} | (set() if args.nli else {"leap"})
@@ -273,6 +278,12 @@ def main():
         w = csv.writer(f)
         w.writerow(["article", "no", "sentence", "gold", "pattern", "type", "llm_reason"])
         for r in rows:
+            if v0:   # 라벨 종류가 없으니 문장 단위로만 기록
+                if r["pred"] and not r["gold"]:
+                    w.writerow([r["article"], r["no"], r["sentence"], "", "(표시)", "오탐(FP)", r.get("reason", "")])
+                elif r["gold"] and not r["pred"]:
+                    w.writerow([r["article"], r["no"], r["sentence"], ",".join(sorted(r["gold"])), "(표시)", "놓침(FN)", ""])
+                continue
             for pid in sorted(r["pred"] - r["gold"]):
                 w.writerow([r["article"], r["no"], r["sentence"], ",".join(sorted(r["gold"])), pid, "오탐(FP)", r.get("reason", "")])
             for pid in sorted(r["gold"] - r["pred"]):

@@ -176,10 +176,10 @@ with right:
 
     counts = report.counts()
     n_flag = len(report.flagged)
-    tab1, tab2, tab3, tab4 = st.tabs([f"📝 표현 분석 ({n_flag})",
-                                      f"📊 근거 정보 ({len(report.missing)}개 미기재)",
-                                      f"⚠️ 해석할 때 주의 ({len(report.limitations)})",
-                                      "🔎 원문 연구 후보 (실험)"])
+    tab1, tab2, tab3, tab4 = st.tabs([f"📝 표현 ({n_flag})",
+                                      f"📊 근거 ({len(report.missing)} 미기재)",
+                                      f"⚠️ 주의 ({len(report.limitations)})",
+                                      "🔎 원문 찾기"])
     with tab1:
         st.caption("기사 문장이 연구 근거보다 강하게 말하는 곳이에요.")
         if not counts:

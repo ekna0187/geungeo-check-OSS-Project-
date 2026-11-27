@@ -145,6 +145,42 @@ def build_prompt_v3(sentences):
     return system, user
 
 
+# ── v0: "그냥 LLM에 물어보기" 기준선 (평가 비교 전용, 동결) ──────────────
+# 근거체크 기준(GUIDE·라벨 정의·체크 목록) 없이, 보통 사람이 챗봇에 묻듯 한 줄로만 지시한다.
+# 채점에 필요한 최소한의 출력 형식(JSON)만 정해 준다. 라벨 종류는 묻지 않으므로 "문장 표시 여부"만 채점한다.
+V0_FLAG = "flag"
+V0_SYSTEM = """다음은 한국어 건강·과학 뉴스 기사야. 과학적으로 문제가 있거나 독자가 오해할 수 있는 문장을 골라 줘.
+출력은 JSON 하나만. 설명 문장이나 코드블록 표시 없이.
+{"sentences": [{"no": 문장번호, "reason": "한 줄 이유"}]}
+문제가 있는 문장이 없으면 빈 목록."""
+
+
+def build_prompt_v0(sentences):
+    user = "기사 (문장 번호: 문장)\n" + "\n".join(f"{i}: {s}" for i, s in enumerate(sentences, 1))
+    return V0_SYSTEM, user
+
+
+def parse_response_v0(text, n_sentences):
+    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
+    m = re.search(r"\{.*\}", text, re.S)
+    if not m:
+        raise LLMError("응답에서 JSON을 찾지 못했어요: " + text[:200])
+    try:
+        data = json.loads(m.group())
+    except json.JSONDecodeError as e:
+        raise LLMError(f"JSON 해석 실패: {e}") from e
+    res = LLMResult()
+    for item in data.get("sentences") or []:
+        try:
+            no = int(item.get("no"))
+        except (TypeError, ValueError, AttributeError):
+            continue
+        if 1 <= no <= n_sentences:
+            res.labels[no] = {V0_FLAG}
+            res.reasons[no] = str(item.get("reason", ""))
+    return res
+
+
 def _label_ok(tok, label_ids):
     if tok in label_ids:
         return True
@@ -243,10 +279,12 @@ class LLMChecker:
         self.cache = cache
         self.call = call or BACKENDS[backend]
         self.retries, self.wait = retries, wait
-        if prompt not in ("v2", "v3"):
-            raise LLMError(f"알 수 없는 프롬프트 버전: {prompt} (가능: v2, v3)")
+        if prompt not in ("v0", "v2", "v3"):
+            raise LLMError(f"알 수 없는 프롬프트 버전: {prompt} (가능: v0, v2, v3)")
         self.prompt = prompt
-        if prompt == "v2":   # 옛 라벨 체계 (동결). 비교용
+        if prompt == "v0":   # 기준 없이 그냥 묻기. 라벨·체크 없음
+            self.label_ids, self.check_ids = [V0_FLAG], []
+        elif prompt == "v2":   # 옛 라벨 체계 (동결). 비교용
             self.label_ids = [p.id for p in self.rules.patterns] + ["leap"]
             self.check_ids = list(V2_CHECK_IDS)
         else:
@@ -285,7 +323,9 @@ class LLMChecker:
         return text
 
     def analyze(self, sentences):
-        if self.prompt == "v2":
+        if self.prompt == "v0":
+            system, user = build_prompt_v0(sentences)
+        elif self.prompt == "v2":
             system, user = build_prompt(sentences, self.rules)
         else:
             system, user = build_prompt_v3(sentences)
@@ -294,7 +334,10 @@ class LLMChecker:
             text, cached = path.read_text(encoding="utf-8"), True
         else:
             text, cached = self._ask(system, user), False
-        res = parse_response(text, len(sentences), self.label_ids, self.check_ids)
+        if self.prompt == "v0":
+            res = parse_response_v0(text, len(sentences))
+        else:
+            res = parse_response(text, len(sentences), self.label_ids, self.check_ids)
         if self.cache and not cached:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")

@@ -96,7 +96,7 @@ def main():
         w.writerows(log)
 
     n = {s: sum(1 for x in log if x["split"] == s) for s in OUT_DIR}
-    print(f"\n저장: 개발용 {n['dev']}건 → eval/articles/, 평가용 {n['holdout']}건 → eval/holdout/")
+    print(f"\n저장: 개발용 {n['dev']}건 → eval/articles/, 평가용 {n['holdout']}건 → {OUT_DIR['holdout']}/")
     print(f"목록 → {out_csv}")
     if failed:
         print(f"예비 기사까지 다 실패한 자리: {', '.join(failed)}  "
