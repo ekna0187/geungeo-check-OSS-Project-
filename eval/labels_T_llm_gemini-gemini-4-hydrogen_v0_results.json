@@ -1,0 +1,80 @@
+{
+  "scheme": "v3",
+  "unsupported": [
+    "advice",
+    "causal",
+    "certainty",
+    "leap",
+    "naturalistic",
+    "scope",
+    "vague"
+  ],
+  "sentences": {
+    "causal": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 26,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+    },
+    "leap": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 13,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+    },
+    "scope": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 32,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+    },
+    "certainty": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 1,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+    },
+    "vague": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 4,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+    },
+    "advice": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 8,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+    },
+    "naturalistic": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "(문장 표시 여부)": {
+      "TP": 28,
+      "FP": 14,
+      "FN": 40,
+      "precision": 0.6666666666666666,
+      "recall": 0.4117647058823529,
+      "f1": 0.509090909090909
+    }
+  },
+  "checks": {},
+  "agreement": null
+}

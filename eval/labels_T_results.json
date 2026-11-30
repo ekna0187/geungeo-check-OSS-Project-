@@ -1,0 +1,132 @@
+{
+  "scheme": "v3",
+  "unsupported": [
+    "certainty",
+    "leap"
+  ],
+  "sentences": {
+    "causal": {
+      "TP": 4,
+      "FP": 2,
+      "FN": 22,
+      "precision": 0.6666666666666666,
+      "recall": 0.15384615384615385,
+      "f1": 0.25
+    },
+    "leap": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 13,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+    },
+    "scope": {
+      "TP": 0,
+      "FP": 7,
+      "FN": 32,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": null
+    },
+    "certainty": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 1,
+      "precision": null,
+      "recall": 0.0,
+      "f1": null
+    },
+    "vague": {
+      "TP": 1,
+      "FP": 11,
+      "FN": 3,
+      "precision": 0.08333333333333333,
+      "recall": 0.25,
+      "f1": 0.125
+    },
+    "advice": {
+      "TP": 1,
+      "FP": 7,
+      "FN": 7,
+      "precision": 0.125,
+      "recall": 0.125,
+      "f1": 0.125
+    },
+    "naturalistic": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    "(문장 표시 여부)": {
+      "TP": 8,
+      "FP": 22,
+      "FN": 60,
+      "precision": 0.26666666666666666,
+      "recall": 0.11764705882352941,
+      "f1": 0.163265306122449
+    }
+  },
+  "checks": {
+    "sample": {
+      "name": "표본 수",
+      "n": 10,
+      "accuracy": 0.8,
+      "missing_precision": 0.3333333333333333,
+      "missing_recall": 1.0
+    },
+    "source": {
+      "name": "연구 출처",
+      "n": 10,
+      "accuracy": 0.9,
+      "missing_precision": 0.5,
+      "missing_recall": 1.0
+    },
+    "design": {
+      "name": "연구 설계",
+      "n": 10,
+      "accuracy": 0.6,
+      "missing_precision": 0.0,
+      "missing_recall": null
+    },
+    "effect": {
+      "name": "효과 크기",
+      "n": 10,
+      "accuracy": 1.0,
+      "missing_precision": null,
+      "missing_recall": null
+    },
+    "pvalue": {
+      "name": "p값·유의수준",
+      "n": 10,
+      "accuracy": 1.0,
+      "missing_precision": 1.0,
+      "missing_recall": 1.0
+    },
+    "ci": {
+      "name": "신뢰구간",
+      "n": 10,
+      "accuracy": 1.0,
+      "missing_precision": 1.0,
+      "missing_recall": 1.0
+    },
+    "replication": {
+      "name": "재현·후속 연구",
+      "n": 10,
+      "accuracy": 0.4,
+      "missing_precision": 0.2857142857142857,
+      "missing_recall": 0.6666666666666666
+    },
+    "limitations": {
+      "name": "연구 한계",
+      "n": 10,
+      "accuracy": 0.7,
+      "missing_precision": 0.4,
+      "missing_recall": 1.0
+    }
+  },
+  "agreement": null
+}
